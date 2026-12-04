@@ -9,7 +9,9 @@ on:
 
 jobs:
   checkin:
-    runs-on: ubuntu-latest
+    # 固定 24.04：ubuntu-latest 已滚动到 26.04，playwright==1.57.0 不支持，
+    # 导致 `playwright install chromium` 直接失败（2026-11-09 起连续报错）
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
